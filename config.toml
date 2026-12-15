@@ -1,0 +1,3 @@
+[chunking]
+chunk_words = 385
+overlap_words = 38
