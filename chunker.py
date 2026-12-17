@@ -1,3 +1,4 @@
+import re
 import pypdf as pdf
 from pathlib import Path
 from config import CONFIG
@@ -44,7 +45,7 @@ def get_chunks(pdf_reader, file_name, chunk_words_window, overlap_words):
         raise ValueError("overlap must be smaller than chunk_words_window")
     
     for page_no,page in enumerate(pdf_reader.pages, start=1):
-        words = (page.extract_text() or "").split()
+        words = re.findall(r"\S+\s*", page.extract_text() or "")
         index=0 
         chunk_index=1
         while index<len(words):
@@ -54,7 +55,7 @@ def get_chunks(pdf_reader, file_name, chunk_words_window, overlap_words):
             if start_index>0 and len(chunk_words) <= overlap_words:
                 break
             end_index = start_index + len(chunk_words)
-            chunk_text = " ".join(chunk_words)
+            chunk_text = "".join(chunk_words).strip()
             chunk_id = f"{file_name}_Page_{page_no}_Chunk_{chunk_index}"
             chunks_list.append({'chunk_id':chunk_id, 'text':chunk_text, 'page_no':page_no, 'file_name':file_name,'chunk_index':chunk_index, 'start_index':start_index, 'end_index':end_index, "token_estimate": int(len(chunk_words) * 1.3)  })
             if end_index >= len(words):

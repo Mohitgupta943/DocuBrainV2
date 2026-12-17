@@ -6,3 +6,7 @@ overlap_words = 38
 batch_size=20
 model="gemini-embedding-001"
 output_dimension=768
+
+[llm]
+model = "gemini-3.5-flash-lite"
+max_output_tokens = 512
