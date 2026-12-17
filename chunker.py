@@ -56,7 +56,7 @@ def get_chunks(pdf_reader, file_name, chunk_words_window, overlap_words):
             end_index = start_index + len(chunk_words)
             chunk_text = " ".join(chunk_words)
             chunk_id = f"{file_name}_Page_{page_no}_Chunk_{chunk_index}"
-            chunks_list.append({'key':chunk_id, 'text':chunk_text, 'page_no':page_no, 'file_name':file_name,'chunk_index':chunk_index, 'start_index':start_index, 'end_index':end_index, "token_estimate": int(len(chunk_words) * 1.3)  })
+            chunks_list.append({'chunk_id':chunk_id, 'text':chunk_text, 'page_no':page_no, 'file_name':file_name,'chunk_index':chunk_index, 'start_index':start_index, 'end_index':end_index, "token_estimate": int(len(chunk_words) * 1.3)  })
             if end_index >= len(words):
                 break
             index = end_index-overlap_words
