@@ -1,3 +1,8 @@
 [chunking]
 chunk_words = 385
 overlap_words = 38
+
+[embedding]
+batch_size=20
+model="gemini-embedding-001"
+output_dimension=768
