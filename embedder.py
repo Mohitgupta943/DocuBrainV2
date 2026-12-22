@@ -12,7 +12,7 @@ def get_embeddings(texts:list, embedding_type:str, client:genai.Client):
     return client.models.embed_content(
             model=model,
             contents=texts,
-            config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT", output_dimensionality=dimensions)
+            config=types.EmbedContentConfig(task_type=embedding_type, output_dimensionality=dimensions)
     )
 
 def embed_query(query,client):
@@ -59,7 +59,7 @@ def embed_chunks(chunks, client):
     for start in range(0, len(chunks), batch_size):
         batch = chunks[start:start + batch_size]
         text_batch = [chunk['text'] for chunk in batch]
-        response = get_embeddings(text_batch, embedding_type="text", client=client)
+        response = get_embeddings(text_batch, embedding_type="RETRIEVAL_DOCUMENT", client=client)
         if len(response.embeddings) != len(batch):
             raise ValueError("Mismatch between number of embeddings and number of chunks in the batch.")
         for chunk, embedding in zip(batch, response.embeddings):

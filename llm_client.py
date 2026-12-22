@@ -47,7 +47,7 @@ def _call_with_retries(client, prompt):
             time.sleep(wait)
 
 
-def generate_final_answer(query, top_k_results, client):
+def generate_final_answer_with_llm(query, top_k_results, client):
     """
     Ask the LLM to answer the query using only the top-k chunks.
 

@@ -1,5 +1,11 @@
 import numpy as np
+from db import search_query_in_db
 
+
+def search_query(query_embedding, k):
+    return search_query_in_db(query_embedding, k)
+    
+   
 def top_k(query_vec, chunks, k):
     matrix = np.array([c["embedding"] for c in chunks])   # shape: (num_chunks, 768)
     query = np.array(query_vec)                           # shape: (768,)
